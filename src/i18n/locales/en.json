@@ -1,0 +1,6 @@
+{
+  "appTitle": "Base React App",
+  "home": "Home",
+  "about": "About",
+  "hello": "Hello, {{name}}!"
+}
