@@ -1,32 +1,34 @@
-import { useTranslation } from "react-i18next";
-import { Link, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 
-import { LanguageSwitcher } from "@src/components/LanguageSwitcher";
+import { AuthLayout } from "@src/layouts/AuthLayout";
+import { MainLayout } from "@src/layouts/MainLayout";
+
 import About from "@src/pages/About";
 import Home from "@src/pages/Home";
+import Login from "@src/pages/Login";
+import Playground from "@src/pages/Playground";
+
+import { RequireAuth } from "@src/routers/RequireAuth";
 
 export function AppRoutes() {
-  const { t } = useTranslation();
-
   return (
-    <div className="mx-auto max-w-3xl p-6">
-      <header className="mb-6 flex items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold">{t("appTitle")}</h1>
-          <nav className="mt-2 flex gap-3 text-sm underline">
-            <Link to="/">{t("home")}</Link>
-            <Link to="/about">{t("about")}</Link>
-          </nav>
-        </div>
+    <Routes>
+      {/* Auth pages */}
+      <Route element={<AuthLayout />}>
+        <Route path="/auth/login" element={<Login />} />
+      </Route>
 
-        <LanguageSwitcher />
-      </header>
+      {/* Protected app pages (cần login) */}
+      <Route element={<RequireAuth />}>
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/playground" element={<Playground />} />
+        </Route>
+      </Route>
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="*" element={<div className="text-sm opacity-70">404</div>} />
-      </Routes>
-    </div>
+      {/* Fallback */}
+      <Route path="*" element={<div className="p-6 text-sm opacity-70">404</div>} />
+    </Routes>
   );
 }

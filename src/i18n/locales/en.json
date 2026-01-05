@@ -2,5 +2,35 @@
   "appTitle": "Base React App",
   "home": "Home",
   "about": "About",
-  "hello": "Hello, {{name}}!"
+  "hello": "Hello, {{name}}!",
+  "playground": {
+    "title": "Playground",
+    "i18n": "i18n",
+    "i18nDesc": "All texts here come from translations.",
+    "zustand": "Zustand (global state)",
+    "count": "Count",
+    "user": "User",
+    "none": "none",
+    "logout": "Logout",
+    "form": "React Hook Form + Zod",
+    "formHint": "Submit will login by name (Zustand).",
+    "query": "TanStack Query + Axios",
+    "limit": "Limit",
+    "addTodo": "Create todo",
+    "newTodoTitle": "New todo from mutation"
+  },
+  "form": {
+    "name": "Name",
+    "email": "Email",
+    "submit": "Submit"
+  },
+  "err": {
+    "nameMin": "Name must be at least 2 characters",
+    "emailInvalid": "Email is invalid"
+  },
+  "auth": {
+    "loginTitle": "Login",
+    "loginDesc": "Demo login to enter the app.",
+    "loginBtn": "Login"
+  }
 }

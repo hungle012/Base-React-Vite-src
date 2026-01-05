@@ -34,8 +34,17 @@ export default [
       "import/order": [
         "warn",
         {
+          groups: ["builtin", "external", "internal", ["parent", "sibling", "index"], "type"],
           "newlines-between": "always",
-          alphabetize: { order: "asc", caseInsensitive: true }
+          alphabetize: { order: "asc", caseInsensitive: true },
+          pathGroups: [
+            { pattern: "@src/layouts/**", group: "internal", position: "before" },
+            { pattern: "@src/pages/**", group: "internal", position: "after" },
+            { pattern: "@src/routers/**", group: "internal", position: "after" },
+            { pattern: "@src/**", group: "internal", position: "after" }
+          ],
+          pathGroupsExcludedImportTypes: ["builtin"],
+          "distinctGroup": true,
         }
       ]
     }

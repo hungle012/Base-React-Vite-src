@@ -2,5 +2,35 @@
   "appTitle": "Base React App",
   "home": "Trang chủ",
   "about": "Giới thiệu",
-  "hello": "Xin chào, {{name}}!"
+  "hello": "Xin chào, {{name}}!",
+  "playground": {
+    "title": "Playground",
+    "i18n": "i18n",
+    "i18nDesc": "Toàn bộ text ở đây lấy từ file dịch.",
+    "zustand": "Zustand (state global)",
+    "count": "Count",
+    "user": "User",
+    "none": "chưa có",
+    "logout": "Đăng xuất",
+    "form": "React Hook Form + Zod",
+    "formHint": "Submit sẽ login bằng name (Zustand).",
+    "query": "TanStack Query + Axios",
+    "limit": "Giới hạn",
+    "addTodo": "Tạo todo",
+    "newTodoTitle": "Todo mới từ mutation"
+  },
+  "form": {
+    "name": "Tên",
+    "email": "Email",
+    "submit": "Gửi"
+  },
+  "err": {
+    "nameMin": "Tên phải có ít nhất 2 ký tự",
+    "emailInvalid": "Email không hợp lệ"
+  },
+  "auth": {
+    "loginTitle": "Đăng nhập",
+    "loginDesc": "Đăng nhập demo để vào ứng dụng.",
+    "loginBtn": "Đăng nhập"
+  }
 }
